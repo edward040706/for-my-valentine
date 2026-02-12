@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Proposal for Maymay</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Parisienne&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #e31b6d;
+            --secondary-color: #ff99ac;
+            --accent-color: #fff0f3;
+            --text-color: #fff;
+            --bg-gradient: linear-gradient(135deg, #2e001f 0%, #680026 100%);
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-gradient);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-color);
+            perspective: 1000px;
+        }
+
+        /* Particle Background */
+        #particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            animation: float 10s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+
+            50% {
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: translateY(-10vh) scale(1);
+                opacity: 0;
+            }
+        }
+
+        /* Container Styles */
+        .container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            padding: 2.5rem;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            max-width: 90%;
+            width: 600px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container.active {
+            display: flex;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-family: 'Parisienne', cursive;
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary-color);
+            text-shadow: 0 0 15px rgba(227, 27, 109, 0.8);
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .container {
+                padding: 1.5rem;
+            }
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+            color: #ddd;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 12px 35px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            margin: 10px;
+            position: relative;
+            background: linear-gradient(45deg, #ff3366, #ff6b6b);
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 51, 102, 0.4);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 51, 102, 0.6);
+        }
+
+        /* Love Letter */
+        .letter-content {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.6rem;
+            text-align: left;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            padding: 25px;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            min-height: 200px;
+            position: relative;
+        }
+
+        .cursor::after {
+            content: '|';
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0;
+            }
+        }
+
+        /* Interactive Proposal Buttons */
+        .proposal-btns {
+            position: relative;
+            height: 80px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+
+        #noBtn {
+            background: #4a4a4a;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Music Control */
+        .music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 24px;
+            transition: all 0.3s;
+        }
+
+        .music-control:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(360deg);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="particles"></div>
+
+    <!-- Screen 1: Intro -->
+    <div class="container active" id="screen-intro">
+        <h1>Hi Maymay!!!</h1>
+        <p>may papakita akuh</p>
+        <!-- INIT MUSIC ON CLICK -->
+        <button class="btn" onclick="initMusic(); nextScreen('screen-letter')">click me!!!</button>
+    </div>
+
+    <!-- Screen 3: Letter -->
+    <div class="container" id="screen-letter">
+        <h1>For You... 💌</h1>
+        <div class="letter-content">
+            <span id="typewriter-text"></span><span class="cursor"></span>
+        </div>
+        <button class="btn" id="letter-next-btn" style="opacity: 0; pointer-events: none;"
+            onclick="nextScreen('screen-proposal')">Next—></button>
+    </div>
+
+    <!-- Screen 4: Proposal -->
+    <div class="container" id="screen-proposal">
+        <h1>Will You Be My Valentine?</h1>
+        <p>ikaw ang riri sa rocky ko < 33</p>
+        <div class="proposal-btns">
+            <button class="btn" id="yesBtn" onclick="acceptProposal()">YES! 😍</button>
+            <button class="btn" id="noBtn" onmouseover="dodgeButton()" ontouchstart="dodgeButton()">No 😢</button>
+        </div>
+    </div>
+
+    <!-- Screen 5: Celebration -->
+    <div class="container" id="screen-celebration">
+        <h1>lam ko naman yan e :))</h1>
+        <img src="https://media2.giphy.com/media/v1.Y2lkPTZjMDliOTUybHhnMGJhb3g2aTA5NnRjazB3bXR5cjV6cTEzdWNhYnpuN2h3cmQzOCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/N0dvpIm2CJpXq/giphy.gif" alt="Celebration"
+            style="width: 100%; border-radius: 10px; margin-bottom: 20px;">
+        <p>picnic date tau ha</p>
+    </div>
+
+    <!-- YOUTUBE BACKGROUND MUSIC -->
+    <iframe id="ytMusic" width="0" height="0" style="display:none;" 
+        src="" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+
+    <!-- Music Control Button -->
+    <div class="music-control" onclick="toggleMusic()">🔇</div>
+
+    <script>
+        const YOUR_EMAIL = "demo@gmail.com";
+        const loveLetterText = "Dear Maymay,\n\nMinahal na kita since 2006, kasi alam ko na ikaw na talaga ang makakasama ko sa habang buhay.\n\nLocked in na tayo twin kaya bawal na tayo mag hiwalay hahahaaha\n\nKaya may itatanong ako...";
+
+        // Particle System
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const p = document.createElement('div');
+                p.classList.add('particle');
+                p.style.left = Math.random() * 100 + 'vw';
+                p.style.width = Math.random() * 10 + 5 + 'px';
+                p.style.height = p.style.width;
+                p.style.animationDuration = Math.random() * 10 + 10 + 's';
+                p.style.animationDelay = Math.random() * 10 + 's';
+                container.appendChild(p);
+            }
+        }
+        createParticles();
+
+        // Screen Navigation
+        function nextScreen(targetId) {
+            document.querySelectorAll('.container').forEach(c => c.classList.remove('active'));
+            const target = document.getElementById(targetId);
+            target.classList.add('active');
+            if (targetId === 'screen-letter') startTypewriter();
+        }
+
+        function initMusic() {
+            const yt = document.getElementById("ytMusic");
+            const videoId = "uyC8mS5MHkk";
+            yt.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&loop=1&playlist=${videoId}&controls=0&disablekb=1&modestbranding=1&mute=1`;
+        }
+
+        let isMuted = true;
+        function toggleMusic() {
+            const yt = document.getElementById("ytMusic");
+            if (isMuted) {
+                yt.contentWindow.postMessage('{"event":"command","func":"unMute","args":""}', '*');
+                isMuted = false;
+                document.querySelector('.music-control').innerText = "🔊";
+            } else {
+                yt.contentWindow.postMessage('{"event":"command","func":"mute","args":""}', '*');
+                isMuted = true;
+                document.querySelector('.music-control').innerText = "🔇";
+            }
+        }
+
+        let charIndex = 0;
+        function startTypewriter() {
+            const elem = document.getElementById('typewriter-text');
+            elem.innerHTML = "";
+            charIndex = 0;
+            type();
+        }
+        function type() {
+            if (charIndex < loveLetterText.length) {
+                const char = loveLetterText.charAt(charIndex);
+                document.getElementById('typewriter-text').innerHTML += char === '\n' ? '<br>' : char;
+                charIndex++;
+                setTimeout(type, 50);
+            } else {
+                const btn = document.getElementById('letter-next-btn');
+                btn.style.opacity = '1';
+                btn.style.pointerEvents = 'auto';
+            }
+        }
+
+        let dodgeCount = 0;
+        function dodgeButton() {
+            const btn = document.getElementById('noBtn');
+            const phrases = [
+                "No", "Are you sure?", "Really?", "Think again!",
+                "Don't break my heart", "Please?", "Last chance!",
+                "You can't say no!", "I'll give you cookies", "But I love you!"
+            ];
+            const x = Math.random() * (window.innerWidth - 200);
+            const y = Math.random() * (window.innerHeight - 100);
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+            btn.innerText = phrases[dodgeCount % phrases.length];
+            dodgeCount++;
+        }
+
+        function acceptProposal() {
+            nextScreen('screen-celebration');
+            triggerConfetti();
+            sendNotification();
+        }
+        function sendNotification() {
+            if (YOUR_EMAIL === "INSERT_YOUR_EMAIL_HERE") {
+                console.warn("Email not configured.");
+                return;
+            }
+            fetch(`https://formsubmit.co/ajax/${YOUR_EMAIL}`, {
+                method: "POST",
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    subject: "SHE SAID YES! 💖",
+                    message: "Congratulations! Your Valentine accepted the proposal happened on your website! 💍✨",
+                    timestamp: new Date().toLocaleString()
+                })
+            })
+                .then(response => response.json())
+                .then(data => console.log("Email sent successfully", data))
+                .catch(error => console.error("Error sending email", error));
+        }
+
+        function triggerConfetti() {
+            const colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff'];
+            for (let i = 0; i < 150; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'fixed';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = '-10px';
+                confetti.style.width = '10px';
+                confetti.style.height = '10px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.zIndex = '1000';
+                document.body.appendChild(confetti);
+
+                confetti.animate([
+                    { transform: `translateY(0) rotate(0deg)`, opacity: 1 },
+                    { transform: `translateY(100vh) rotate(${Math.random() * 720}deg)`, opacity: 0 }
+                ], {
+                    duration: Math.random() * 2000 + 3000,
+                    easing: 'linear',
+                    fill: 'forwards'
+                });
+            }
+        }
+    </script>
+</body>
+
+</html>
